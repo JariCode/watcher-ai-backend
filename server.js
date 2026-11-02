@@ -75,7 +75,7 @@ app.use(cookieParser());
 
 // CSRF-token evästeeseen perustuville tilaa muuttaville pyynnöille.
 app.get('/api/csrf-token', (req, res) => {
-  res.json({ csrfToken: issueCsrfToken(res) });
+res.json({ csrfToken: issueCsrfToken(req, res) });
 });
 app.use('/api', csrfProtection);
 
